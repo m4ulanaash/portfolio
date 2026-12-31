@@ -33,11 +33,11 @@ export const metadata: Metadata = {
   ],
   icons: {
     icon: [
-      { url: "/favicon-96x96.png?v=3", sizes: "96x96", type: "image/png" },
-      { url: "/favicon.ico?v=3", sizes: "any" },
+      { url: "/favicon-96x96.png?v=4", sizes: "96x96", type: "image/png" },
+      { url: "/favicon.ico?v=4", sizes: "any" },
     ],
-    shortcut: "/favicon.ico?v=3",
-    apple: "/apple-touch-icon.png?v=3",
+    shortcut: "/favicon.ico?v=4",
+    apple: "/apple-touch-icon.png?v=4",
   },
   manifest: "/site.webmanifest",
   appleWebApp: {
