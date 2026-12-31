@@ -31,6 +31,18 @@ export const metadata: Metadata = {
     "Gemini AI",
     "Portfolio",
   ],
+  icons: {
+    icon: [
+      { url: "/favicon-96x96.png?v=2", sizes: "96x96", type: "image/png" },
+      { url: "/favicon.ico?v=2", sizes: "any" },
+    ],
+    shortcut: "/favicon.ico?v=2",
+    apple: "/apple-touch-icon.png?v=2",
+  },
+  manifest: "/site.webmanifest",
+  appleWebApp: {
+    title: "m4ulanash",
+  },
 }
 
 export default function RootLayout({
