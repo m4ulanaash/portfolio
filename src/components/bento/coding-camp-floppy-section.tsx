@@ -493,7 +493,7 @@ export function CodingCampFloppySection({
       <div className="relative z-20 flex flex-wrap items-center justify-between gap-4">
         <div>
           <p className="font-mono text-[11px] font-semibold tracking-[0.16em] text-[#3ade42] uppercase">
-            Certifications · 222+ Hours
+            Certifications
           </p>
           <div className="mt-2 flex flex-wrap items-center gap-3.5">
             <img
@@ -803,7 +803,7 @@ export function CodingCampFloppySection({
                       >
                         <span>+</span>
                         <span className="font-semibold tracking-[0.14em] uppercase">
-                          {cert.hours} · {cert.date}
+                          {cert.date}
                         </span>
                         <span>+</span>
                       </div>
@@ -872,31 +872,27 @@ export function CodingCampFloppySection({
         <div className="flex flex-col gap-5 lg:col-span-6">
           {/* Active Certificate Spotlight Card */}
           <div className="rounded-[20px] border border-white/10 bg-[#141518]/90 p-5 transition-colors duration-300 sm:p-6">
-            <div className="flex flex-wrap items-center justify-between gap-2">
-              <span className="rounded-full border border-white/12 bg-white/[0.05] px-3 py-1 font-mono text-[11px] font-semibold text-[#3ade42]">
-                {activeCert.hours} · {activeCert.date}
-              </span>
+            <div className="flex flex-wrap items-start justify-between gap-3">
               <a
                 href={activeCert.certificateUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 rounded-full bg-white px-3.5 py-1.5 text-[12px] font-bold text-black transition-colors hover:bg-white/90"
+                className="group/title min-w-0 flex-1"
+              >
+                <h3 className="text-[22px] leading-[1.2] font-bold tracking-[-0.03em] text-white transition-colors group-hover/title:text-[#3ade42] sm:text-[26px]">
+                  {activeCert.title}
+                </h3>
+              </a>
+              <a
+                href={activeCert.certificateUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex shrink-0 items-center gap-1.5 rounded-full bg-white px-3.5 py-1.5 text-[12px] font-bold text-black transition-colors hover:bg-white/90"
               >
                 Lihat Sertifikat
                 <ArrowUpRight className="h-3.5 w-3.5" />
               </a>
             </div>
-
-            <a
-              href={activeCert.certificateUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="group/title mt-3 block"
-            >
-              <h3 className="text-[22px] leading-[1.2] font-bold tracking-[-0.03em] text-white transition-colors group-hover/title:text-[#3ade42] sm:text-[26px]">
-                {activeCert.title}
-              </h3>
-            </a>
             <p className="mt-1.5 text-[13px] font-medium text-white/50">{activeCert.issuer}</p>
             <p className="mt-3 text-[14px] leading-[1.58] text-white/75">{activeTheme.summary}</p>
           </div>
@@ -937,9 +933,6 @@ export function CodingCampFloppySection({
                     {cert.title}
                   </span>
                   <div className="flex shrink-0 items-center gap-2.5">
-                    <span className="font-mono text-[11px] font-semibold text-white/50">
-                      {cert.hours}
-                    </span>
                     <a
                       href={cert.certificateUrl}
                       target="_blank"

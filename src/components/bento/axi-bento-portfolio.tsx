@@ -677,7 +677,6 @@ export function AxiBentoPortfolio({ initialCms }: { initialCms?: PortfolioCmsDat
                   <Sparkles className="h-4 w-4 shrink-0 text-[#3ade42]" />
                   <span>
                     <strong>Coding Camp powered by DBS Foundation 2026</strong> — Dicoding Indonesia
-                    (222+ total intensive learning hours)
                   </span>
                 </div>
                 {certifications.map((cert) => (
@@ -695,10 +694,7 @@ export function AxiBentoPortfolio({ initialCms }: { initialCms?: PortfolioCmsDat
                       <p className="mt-0.5 text-[12.5px] text-white/50">{cert.issuer}</p>
                     </div>
                     <div className="flex shrink-0 items-center gap-3">
-                      <div className="text-right font-mono text-[11.5px]">
-                        <p className="font-semibold text-[#3ade42]">{cert.hours}</p>
-                        <p className="mt-0.5 text-white/45">{cert.date}</p>
-                      </div>
+                      <span className="font-mono text-[11.5px] text-white/45">{cert.date}</span>
                       <ArrowUpRight className="h-4 w-4 text-white/40 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-white" />
                     </div>
                   </a>
