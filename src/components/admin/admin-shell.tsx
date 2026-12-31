@@ -21,22 +21,12 @@ import { GalleryModule } from "./modules/gallery-module"
 import { ProfileModule } from "./modules/profile-module"
 import { ProjectsModule } from "./modules/projects-module"
 
-interface AdminShellProps {
-  initialAuthenticated: boolean
-  passwordConfigured: boolean
-  initialData: PortfolioCmsData | null
-  initialBackend: CmsStorageBackend | null
-}
-
-export function AdminShell({
-  initialAuthenticated,
-  passwordConfigured,
-  initialData,
-  initialBackend,
-}: AdminShellProps) {
-  const [authenticated, setAuthenticated] = React.useState(initialAuthenticated)
-  const [data, setData] = React.useState<PortfolioCmsData | null>(initialData)
-  const [backend, setBackend] = React.useState<CmsStorageBackend | null>(initialBackend)
+export function AdminShell() {
+  const [checkingAuth, setCheckingAuth] = React.useState(true)
+  const [passwordConfigured, setPasswordConfigured] = React.useState(true)
+  const [authenticated, setAuthenticated] = React.useState(false)
+  const [data, setData] = React.useState<PortfolioCmsData | null>(null)
+  const [backend, setBackend] = React.useState<CmsStorageBackend | null>(null)
   const [activeModule, setActiveModule] = React.useState<CmsSectionKey>("projects")
 
   // Login form state
@@ -70,6 +60,28 @@ export function AdminShell({
     setData(json.data)
     setBackend(json.backend)
   }, [])
+
+  React.useEffect(() => {
+    let alive = true
+    ;(async () => {
+      try {
+        const res = await fetch("/api/admin/auth", { cache: "no-store" })
+        if (!res.ok || !alive) return
+        const json = (await res.json()) as { authenticated?: boolean; configured?: boolean }
+        if (!alive) return
+        setPasswordConfigured(Boolean(json.configured))
+        if (json.authenticated) {
+          setAuthenticated(true)
+          await fetchCmsState()
+        }
+      } finally {
+        if (alive) setCheckingAuth(false)
+      }
+    })()
+    return () => {
+      alive = false
+    }
+  }, [fetchCmsState])
 
   const handleLogin = async (e: React.FormEvent) => {
     e.preventDefault()
@@ -203,6 +215,15 @@ export function AdminShell({
     } finally {
       setSaving(false)
     }
+  }
+
+  /* ===================== BOOTSTRAP LOADING ===================== */
+  if (checkingAuth) {
+    return (
+      <div className="flex min-h-screen items-center justify-center bg-black text-[13.5px] font-medium text-white/50">
+        Checking session...
+      </div>
+    )
   }
 
   /* ===================== LOGIN GATE ===================== */
