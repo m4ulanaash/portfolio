@@ -33,6 +33,9 @@ yarn-debug.log*
 yarn-error.log*
 .pnpm-debug.log*
 
+# local cms dev store
+/data/
+
 # env files (can opt-in for committing if needed)
 .env*
 

@@ -33,30 +33,34 @@ interface RackItem {
   experience?: ExperienceItem
 }
 
-const RACK_ITEMS: RackItem[] = [
-  ...PROJECTS.map((project): RackItem => ({
-    id: project.id,
-    kind: "project",
-    badge: project.liveUrl ? "Live Production" : "Open Source",
-    title: project.title,
-    subtitle: project.subtitle,
-    image: project.image,
-    techs: project.stack.slice(0, 5),
-    project,
-  })),
-  ...EXPERIENCES.map((experience): RackItem => ({
-    id: experience.id,
-    kind: "experience",
-    badge: experience.tag,
-    title: experience.shortTitle,
-    subtitle: `${experience.role} · ${experience.period}`,
-    image: experience.logo,
-    roleLine: `${experience.role} · ${experience.period}`,
-    experience,
-  })),
-]
+function buildRackItems(projects: ProjectItem[], experiences: ExperienceItem[]): RackItem[] {
+  return [
+    ...projects.map((project): RackItem => ({
+      id: project.id,
+      kind: "project",
+      badge: project.liveUrl ? "Live Production" : "Open Source",
+      title: project.title,
+      subtitle: project.subtitle,
+      image: project.image,
+      techs: project.stack.slice(0, 5),
+      project,
+    })),
+    ...experiences.map((experience): RackItem => ({
+      id: experience.id,
+      kind: "experience",
+      badge: experience.tag,
+      title: experience.shortTitle,
+      subtitle: `${experience.role} · ${experience.period}`,
+      image: experience.logo,
+      roleLine: `${experience.role} · ${experience.period}`,
+      experience,
+    })),
+  ]
+}
 
 interface ProjectNametagCarouselProps {
+  projects?: ProjectItem[]
+  experiences?: ExperienceItem[]
   onSelectProject: (project: ProjectItem) => void
   onSelectExperience: (experience: ExperienceItem) => void
 }
@@ -90,9 +94,15 @@ const CARD_H = 392
 const CARD_CENTER_Y = CARD_TOP_Y + CARD_H / 2 // 428px
 
 export function ProjectNametagCarousel({
+  projects = PROJECTS,
+  experiences = EXPERIENCES,
   onSelectProject,
   onSelectExperience,
 }: ProjectNametagCarouselProps) {
+  const rackItems = React.useMemo(
+    () => buildRackItems(projects, experiences),
+    [projects, experiences],
+  )
   const stageRef = React.useRef<HTMLDivElement | null>(null)
   const clipCanvasHostRef = React.useRef<HTMLDivElement | null>(null)
   const unitRefs = React.useRef<(HTMLDivElement | null)[]>([])
@@ -109,7 +119,7 @@ export function ProjectNametagCarousel({
   const [draggingRailUI, setDraggingRailUI] = React.useState(false)
   const [grabbedCardIdx, setGrabbedCardIdx] = React.useState<number | null>(null)
 
-  const count = RACK_ITEMS.length
+  const count = Math.max(1, rackItems.length)
   const SPACING = 368
   const LOOP_WIDTH = count * SPACING
 
@@ -127,7 +137,7 @@ export function ProjectNametagCarousel({
   })
 
   const cardsPhys = React.useRef<CardPhysics[]>(
-    RACK_ITEMS.map(() => ({
+    rackItems.map(() => ({
       x: 0,
       y: 0,
       vx: 0,
@@ -143,6 +153,27 @@ export function ProjectNametagCarousel({
       dragging: false,
     })),
   )
+
+  if (cardsPhys.current.length !== rackItems.length) {
+    cardsPhys.current = rackItems.map(
+      (_, idx) =>
+        cardsPhys.current[idx] ?? {
+          x: 0,
+          y: 0,
+          vx: 0,
+          vy: 0,
+          rx: 0,
+          ry: 0,
+          rz: 0,
+          vrx: 0,
+          vry: 0,
+          vrz: 0,
+          tx: 0,
+          ty: 0,
+          dragging: false,
+        },
+    )
+  }
 
   const cardDragRef = React.useRef({
     idx: -1,
@@ -643,7 +674,7 @@ export function ProjectNametagCarousel({
     p.activePointerId = -1
   }
 
-  const activeItem = RACK_ITEMS[activeIndex]
+  const activeItem = rackItems[mod(activeIndex, count)] ?? rackItems[0]
 
   return (
     <section
@@ -738,7 +769,7 @@ export function ProjectNametagCarousel({
           className="absolute top-0 left-1/2 z-20 h-full w-0"
           style={{ transformStyle: "preserve-3d" }}
         >
-          {RACK_ITEMS.map((item, idx) => (
+          {rackItems.map((item, idx) => (
             <div
               key={item.id}
               ref={(el) => {
@@ -887,7 +918,7 @@ export function ProjectNametagCarousel({
       <div className="relative z-30 flex flex-wrap items-center justify-between gap-4 border-t border-white/[0.06] px-5 pt-4 sm:px-8">
         <div className="flex items-center gap-4">
           <div className="flex items-center gap-1.5">
-            {RACK_ITEMS.map((item, idx) => (
+            {rackItems.map((item, idx) => (
               <button
                 key={item.id}
                 type="button"

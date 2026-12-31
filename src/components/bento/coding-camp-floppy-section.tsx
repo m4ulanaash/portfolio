@@ -2,7 +2,7 @@
 
 import * as React from "react"
 import { ArrowUpRight } from "lucide-react"
-import { CERTIFICATIONS } from "@/data/portfolio"
+import { CERTIFICATIONS, type CertificationItem } from "@/data/portfolio"
 
 interface FloppyTheme {
   id: string
@@ -208,7 +208,14 @@ function BarcodeStrip({ color }: { color: string }) {
   )
 }
 
-export function CodingCampFloppySection() {
+interface CodingCampFloppySectionProps {
+  certifications?: CertificationItem[]
+}
+
+export function CodingCampFloppySection({
+  certifications = CERTIFICATIONS,
+}: CodingCampFloppySectionProps) {
+  const certList = certifications.length > 0 ? certifications : CERTIFICATIONS
   const sectionRef = React.useRef<HTMLElement | null>(null)
   const diskRefs = React.useRef<(HTMLButtonElement | null)[]>([])
   const scrimRefs = React.useRef<(HTMLDivElement | null)[]>([])
@@ -216,7 +223,7 @@ export function CodingCampFloppySection() {
   const tapeRefs = React.useRef<(HTMLDivElement | null)[]>([])
 
   const [activeIdx, setActiveIdx] = React.useState(0)
-  const total = CERTIFICATIONS.length
+  const total = certList.length
 
   // True critically-damped spring physics + GPU-only transform/opacity loop (silky 120fps!)
   const animRef = React.useRef({
@@ -455,8 +462,9 @@ export function CodingCampFloppySection() {
     a.lastAutoStep = performance.now()
   }
 
-  const activeCert = CERTIFICATIONS[activeIdx]
-  const activeTheme = FLOPPY_THEMES[activeIdx]
+  const safeActiveIdx = mod(activeIdx, total)
+  const activeCert = certList[safeActiveIdx]
+  const activeTheme = FLOPPY_THEMES[safeActiveIdx % FLOPPY_THEMES.length]
 
   return (
     <section
@@ -513,14 +521,15 @@ export function CodingCampFloppySection() {
           />
 
           <div className="relative mt-16 h-[324px] w-[314px] sm:mt-20 sm:h-[354px] sm:w-[342px]">
-            {CERTIFICATIONS.map((cert, idx) => {
-              const theme = FLOPPY_THEMES[idx]
+            {certList.map((cert, idx) => {
+              const theme = FLOPPY_THEMES[idx % FLOPPY_THEMES.length]
+              const serialCode = `CC ${String(idx + 1).padStart(3, "0")}`
               const isClearHolo = theme.variant === "clear-holo"
               const isTitanium = theme.variant === "titanium"
 
               return (
                 <button
-                  key={theme.id}
+                  key={`${cert.title}-${idx}`}
                   ref={(el) => {
                     diskRefs.current[idx] = el
                   }}
@@ -818,7 +827,7 @@ export function CodingCampFloppySection() {
                             className="truncate text-[15px] leading-none font-bold tracking-[-0.03em] sm:text-[16.5px]"
                             style={{ color: theme.labelText }}
                           >
-                            {theme.shortLabel}
+                            {idx < FLOPPY_THEMES.length ? theme.shortLabel : cert.title}
                           </p>
                         </div>
                         <div className="flex shrink-0 items-center gap-2">
@@ -827,7 +836,7 @@ export function CodingCampFloppySection() {
                             className="font-mono text-[9.5px] font-bold tracking-[0.06em]"
                             style={{ color: theme.labelText }}
                           >
-                            {theme.serial}
+                            {serialCode}
                           </span>
                         </div>
                       </div>
@@ -894,12 +903,11 @@ export function CodingCampFloppySection() {
 
           {/* 5-Disk Interactive Selector List (full-row 0ms pointerdown hit target!) */}
           <div className="space-y-2">
-            {CERTIFICATIONS.map((cert, idx) => {
-              const theme = FLOPPY_THEMES[idx]
-              const isActive = idx === activeIdx
+            {certList.map((cert, idx) => {
+              const isActive = idx === safeActiveIdx
               return (
                 <div
-                  key={theme.id}
+                  key={`${cert.title}-${idx}`}
                   role="button"
                   tabIndex={0}
                   onPointerDown={(e) => {

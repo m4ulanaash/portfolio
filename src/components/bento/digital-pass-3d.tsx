@@ -1,8 +1,11 @@
 "use client"
 
 import * as React from "react"
+import Link from "next/link"
 import * as THREE from "three"
+import { Camera } from "lucide-react"
 import { PROFILE } from "@/data/portfolio"
+import type { CmsProfile } from "@/lib/cms/types"
 import {
   createBadgeClipGroup,
   createDynamicLanyardMesh,
@@ -24,6 +27,7 @@ const PASS_LOGOS = [
 
 interface DigitalPass3DProps {
   onOpenProfile: () => void
+  profile?: CmsProfile
 }
 
 const DEG2RAD = Math.PI / 180
@@ -37,7 +41,12 @@ const PERSPECTIVE_PX = 1250
  * - Grab & pull the pass anywhere to stretch & swing it on spring-pendulum physics; tap/click or press
  *   "Flip" to spin 180° to the back credentials face.
  */
-export function DigitalPass3D({ onOpenProfile }: DigitalPass3DProps) {
+export function DigitalPass3D({ onOpenProfile, profile }: DigitalPass3DProps) {
+  const activeProfile = profile ?? {
+    ...PROFILE,
+    handle: "m4ulanash",
+    heroTechLogos: PASS_LOGOS,
+  }
   const containerRef = React.useRef<HTMLDivElement | null>(null)
   const stageRef = React.useRef<HTMLDivElement | null>(null)
   const clipHostRef = React.useRef<HTMLDivElement | null>(null)
@@ -538,14 +547,14 @@ export function DigitalPass3D({ onOpenProfile }: DigitalPass3DProps) {
               {/* Centered Handle Typography matching Axi Moris */}
               <div className="relative z-10 pt-1 text-center">
                 <span className="text-[31px] leading-none font-bold tracking-[-0.055em] text-white drop-shadow-[0_2px_14px_rgba(0,0,0,0.55)]">
-                  m4ulanash
+                  {activeProfile.handle}
                 </span>
               </div>
 
               {/* Clean Borderless Bottom Metadata (no dark box placeholder) */}
               <div className="relative z-10 mt-auto px-0.5 pb-0.5">
                 <p className="truncate text-[13px] leading-tight font-bold tracking-[-0.02em] text-white drop-shadow-[0_2px_8px_rgba(0,0,0,0.75)]">
-                  Maulana Syarif Hidayatullah
+                  {activeProfile.fullName}
                 </p>
                 <p className="mt-0.5 text-[10.5px] font-medium text-white/75 drop-shadow-[0_1px_6px_rgba(0,0,0,0.75)]">
                   Web Dev &amp; AI · IPB CS
@@ -594,12 +603,14 @@ export function DigitalPass3D({ onOpenProfile }: DigitalPass3DProps) {
                   <span className="font-mono text-[10px] font-bold tracking-[0.16em] text-[#3ade42] uppercase">
                     ACCESS PASS
                   </span>
-                  <span className="font-mono text-[10px] text-white/45">IPB University</span>
+                  <span className="font-mono text-[10px] text-white/45">
+                    {activeProfile.education.institution}
+                  </span>
                 </div>
                 <p className="mt-2.5 text-[20px] leading-tight font-bold tracking-[-0.04em] text-white">
-                  {PROFILE.fullName}
+                  {activeProfile.fullName}
                 </p>
-                <p className="mt-1 text-[11.5px] text-white/55">{PROFILE.education.degree}</p>
+                <p className="mt-1 text-[11.5px] text-white/55">{activeProfile.education.degree}</p>
               </div>
 
               <div className="space-y-3 border-y border-white/10 py-3.5 font-mono text-[10.5px]">
@@ -642,7 +653,7 @@ export function DigitalPass3D({ onOpenProfile }: DigitalPass3DProps) {
       </div>
 
       {/* Exact 1:1 Axi Moris Horizontal Bottom Bar ("Digital Pass" + Pill Buttons) */}
-      <div className="relative z-30 flex items-center justify-center gap-6 pt-1">
+      <div className="relative z-30 flex flex-wrap items-center justify-center gap-x-5 gap-y-2.5 pt-1">
         <div className="text-left">
           <p className="text-[16px] leading-[1.2] font-bold tracking-[-0.02em] text-white">
             Digital Pass
@@ -651,21 +662,28 @@ export function DigitalPass3D({ onOpenProfile }: DigitalPass3DProps) {
             {flipped ? "Back credentials" : "Pull to swing · tap to flip"}
           </p>
         </div>
-        <div className="flex items-center gap-2">
+        <div className="flex flex-wrap items-center justify-center gap-2">
           <button
             type="button"
             onClick={toggleFlip}
-            className="h-[42px] cursor-pointer rounded-full bg-white/10 px-5 text-[14px] font-bold text-white transition-colors hover:bg-white/18 active:scale-[0.98]"
+            className="h-[42px] cursor-pointer rounded-full bg-white/10 px-4 text-[13.5px] font-bold text-white transition-colors hover:bg-white/18 active:scale-[0.98]"
           >
             {flipped ? "Front" : "Flip"}
           </button>
           <button
             type="button"
             onClick={onOpenProfile}
-            className="h-[42px] cursor-pointer rounded-full border border-white/14 bg-transparent px-4 text-[14px] font-bold text-white/80 transition-colors hover:bg-white/10 hover:text-white active:scale-[0.98]"
+            className="h-[42px] cursor-pointer rounded-full border border-white/14 bg-transparent px-4 text-[13.5px] font-bold text-white/80 transition-colors hover:bg-white/10 hover:text-white active:scale-[0.98]"
           >
             Detail Profile
           </button>
+          <Link
+            href="/gallery"
+            className="inline-flex h-[42px] items-center gap-1.5 rounded-full border border-white/14 bg-transparent px-4 text-[13.5px] font-bold text-white/80 transition-colors hover:bg-white/10 hover:text-white active:scale-[0.98]"
+          >
+            <Camera className="h-3.5 w-3.5" />
+            <span>Gallery</span>
+          </Link>
         </div>
       </div>
     </div>

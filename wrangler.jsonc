@@ -11,6 +11,12 @@
     "directory": ".open-next/assets",
     "binding": "ASSETS"
   },
+  "kv_namespaces": [
+    {
+      "binding": "PORTFOLIO_KV",
+      "id": "206ecaf09b2d455dbf804f3e35494188"
+    }
+  ],
   "observability": {
     "enabled": true,
     "traces": {

@@ -3,10 +3,12 @@
 import * as React from "react"
 import { Layers, Mail, MessageCircle } from "lucide-react"
 import { PROFILE } from "@/data/portfolio"
+import type { CmsProfile } from "@/lib/cms/types"
 
 interface HoneycombSocialsProps {
   onOpenContact: () => void
   onOpenCV: () => void
+  profile?: CmsProfile
 }
 
 function GithubGlyph({ className }: { className?: string }) {
@@ -128,7 +130,8 @@ function HexCell({ x, y, label, href, onClick, isCenter, children }: HexCellProp
   )
 }
 
-export function HoneycombSocials({ onOpenContact, onOpenCV }: HoneycombSocialsProps) {
+export function HoneycombSocials({ onOpenContact, onOpenCV, profile }: HoneycombSocialsProps) {
+  const activeProfile = profile ?? PROFILE
   // Exact pointy-top hex offsets for width=96, height=110 (dx=96, rowY=83)
   const dx = 98
   const hx = 49
@@ -157,16 +160,16 @@ export function HoneycombSocials({ onOpenContact, onOpenCV }: HoneycombSocialsPr
 
       <div className="relative h-[300px] w-[300px] scale-[0.94] sm:scale-100">
         {/* Top Row: GitHub & Instagram */}
-        <HexCell x={-hx} y={-ry} label="GitHub — m4ulanaash" href={PROFILE.github}>
+        <HexCell x={-hx} y={-ry} label="GitHub — m4ulanaash" href={activeProfile.github}>
           <GithubGlyph className="h-[23px] w-[23px] text-white/90 transition-colors group-hover:text-white" />
         </HexCell>
 
-        <HexCell x={hx} y={-ry} label="Instagram — @m4ulanaa.sh" href={PROFILE.instagram}>
+        <HexCell x={hx} y={-ry} label="Instagram — @m4ulanaa.sh" href={activeProfile.instagram}>
           <InstagramGlyph className="h-[23px] w-[23px] text-white/90 transition-colors group-hover:text-white" />
         </HexCell>
 
         {/* Middle Row: WhatsApp, Iridescent Center Orb (Profile/CV), AI Stack */}
-        <HexCell x={-dx} y={0} label="WhatsApp" href={PROFILE.phoneHref}>
+        <HexCell x={-dx} y={0} label="WhatsApp" href={activeProfile.phoneHref}>
           <MessageCircle className="h-[23px] w-[23px] text-white/90 transition-colors group-hover:text-white" />
         </HexCell>
 
@@ -191,7 +194,7 @@ export function HoneycombSocials({ onOpenContact, onOpenCV }: HoneycombSocialsPr
         </HexCell>
 
         {/* Bottom Row: LinkedIn & Email */}
-        <HexCell x={-hx} y={ry} label="LinkedIn — maulanash1711" href={PROFILE.linkedin}>
+        <HexCell x={-hx} y={ry} label="LinkedIn — maulanash1711" href={activeProfile.linkedin}>
           <LinkedinGlyph className="h-[23px] w-[23px] text-white/90 transition-colors group-hover:text-white" />
         </HexCell>
 

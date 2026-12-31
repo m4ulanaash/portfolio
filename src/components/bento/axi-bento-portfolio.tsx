@@ -12,14 +12,12 @@ import {
   X,
 } from "lucide-react"
 import {
-  CERTIFICATIONS,
-  EXPERIENCES,
-  PROFILE,
-  PROJECTS,
   SKILL_GROUPS,
   type ExperienceItem,
   type ProjectItem,
 } from "@/data/portfolio"
+import { getDefaultCmsData } from "@/lib/cms/defaults"
+import type { PortfolioCmsData } from "@/lib/cms/types"
 import { DigitalPass3D } from "./digital-pass-3d"
 import { HoneycombSocials } from "./honeycomb-socials"
 import { IntroPreloader } from "./intro-preloader"
@@ -119,7 +117,14 @@ function ModalShell({
   )
 }
 
-export function AxiBentoPortfolio() {
+export function AxiBentoPortfolio({ initialCms }: { initialCms?: PortfolioCmsData }) {
+  const cms = React.useMemo(() => initialCms ?? getDefaultCmsData(), [initialCms])
+  const profile = cms.profile
+  const projects = cms.projects
+  const experiences = cms.experiences
+  const certifications = cms.certifications
+  const heroTechLogos = profile.heroTechLogos.length > 0 ? profile.heroTechLogos : HERO_TECH_LOGOS
+
   const [contactOpen, setContactOpen] = React.useState(false)
   const [cvOpen, setCvOpen] = React.useState(false)
   const [cvTab, setCvTab] = React.useState<CvTab>("overview")
@@ -153,7 +158,7 @@ export function AxiBentoPortfolio() {
     const openGmailPrefilled = () => {
       const subject = `Portfolio Inquiry from ${email}`
       const body = `${bodyText}\n\n— Sent from ${email}`
-      const gmailUrl = `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(PROFILE.email)}&su=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`
+      const gmailUrl = `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(profile.email)}&su=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`
       window.open(gmailUrl, "_blank", "noopener,noreferrer")
     }
 
@@ -224,7 +229,7 @@ export function AxiBentoPortfolio() {
             {/* Top Identity Headline */}
             <div className="relative z-10 pt-1">
               <p className="mb-2.5 text-[18px] leading-none font-semibold tracking-[-0.045em] text-white/55">
-                @m4ulanash
+                @{profile.handle}
               </p>
               <h1 className="text-[54px] leading-[0.86] font-bold tracking-[-0.065em] text-white sm:text-[60px] xl:text-[66px]">
                 Hello!
@@ -236,14 +241,12 @@ export function AxiBentoPortfolio() {
             {/* Bottom Bio + Balanced 6x2 Tech Logo Grid */}
             <div className="relative z-10 mt-6 flex flex-col gap-4">
               <p className="text-[14px] leading-[1.44] text-white/62 xl:text-[15px]">
-                <span className="font-semibold text-white">Web Developer &amp; AI Enthusiast</span>{" "}
-                at IPB University building production Next.js apps, Gemini AI workflows, serverless
-                edge systems, and secure PostgreSQL architectures.
+                <span className="font-semibold text-white">{profile.role}</span> {profile.heroBio}
               </p>
 
               {/* Tech Stack Logos (clean 6x2 pure brand icons linking to official docs) */}
               <div className="grid max-w-[236px] grid-cols-6 place-items-start gap-y-3 gap-x-2 pt-1">
-                {HERO_TECH_LOGOS.map((tech) => (
+                {heroTechLogos.map((tech) => (
                   <TechLogoBadge key={tech} name={tech} size="sm" />
                 ))}
               </div>
@@ -274,7 +277,7 @@ export function AxiBentoPortfolio() {
 
         {/* ================= CENTER COLUMN: INTERACTIVE 3D DIGITAL PASS ================= */}
         <section className="flex min-w-0 flex-1">
-          <DigitalPass3D onOpenProfile={() => openCvWithTab("overview")} />
+          <DigitalPass3D onOpenProfile={() => openCvWithTab("overview")} profile={profile} />
         </section>
 
         {/* ================= RIGHT COLUMN: 1:1 HONEYCOMB SOCIALS + 1:1 SPOTIFY VINYL ================= */}
@@ -283,6 +286,7 @@ export function AxiBentoPortfolio() {
           <HoneycombSocials
             onOpenContact={() => setContactOpen(true)}
             onOpenCV={() => openCvWithTab("overview")}
+            profile={profile}
           />
 
           {/* Card 2 (1:1): Spotify Spinning Vinyl Record Player */}
@@ -292,12 +296,14 @@ export function AxiBentoPortfolio() {
 
       {/* ================= BELOW HERO: 3D HANGING EXPERIENCE & PROJECT NAMETAG RACK ================= */}
       <ProjectNametagCarousel
+        projects={projects}
+        experiences={experiences}
         onSelectProject={(project) => setSelectedProject(project)}
         onSelectExperience={(experience) => setSelectedExperience(experience)}
       />
 
       {/* ================= BELOW PROJECTS: 3.5" 2HD FLOPPY STACK — CODING CAMP BY DBS FOUNDATION ================= */}
-      <CodingCampFloppySection />
+      <CodingCampFloppySection certifications={certifications} />
 
       {/* ================= MODAL 1: "SAY HI!" CONTACT MODAL (EXACT AXI MORIS STYLE) ================= */}
       <ModalShell open={contactOpen} onClose={() => setContactOpen(false)} maxWidthClass="max-w-[502px]">
@@ -353,7 +359,7 @@ export function AxiBentoPortfolio() {
 
           <div className="mt-5 flex flex-wrap items-center justify-center gap-2 border-t border-white/10 pt-5">
             <a
-              href={`https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(PROFILE.email)}&su=${encodeURIComponent("Portfolio Inquiry")}`}
+              href={`https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(profile.email)}&su=${encodeURIComponent("Portfolio Inquiry")}`}
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-white/[0.05] px-3.5 py-1.5 text-[12.5px] font-medium text-white/85 transition-colors hover:bg-white/10"
@@ -362,7 +368,7 @@ export function AxiBentoPortfolio() {
               Gmail
             </a>
             <a
-              href={PROFILE.phoneHref}
+              href={profile.phoneHref}
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-white/[0.05] px-3.5 py-1.5 text-[12.5px] font-medium text-white/85 transition-colors hover:bg-white/10"
@@ -529,7 +535,7 @@ export function AxiBentoPortfolio() {
                   Curriculum Vitae · 2026
                 </p>
                 <h2 className="mt-1 text-[28px] leading-tight font-bold tracking-[-0.04em] text-white sm:text-[34px]">
-                  {PROFILE.fullName}
+                  {profile.fullName}
                 </h2>
               </div>
               <a
@@ -542,16 +548,19 @@ export function AxiBentoPortfolio() {
               </a>
             </div>
             <p className="mt-1 text-[14px] text-white/55">
-              {PROFILE.role} · {PROFILE.education.institution}
+              {profile.role} · {profile.education.institution}
             </p>
 
             <div className="mt-5 flex flex-wrap gap-2">
               {(
                 [
                   { id: "overview", label: "Overview & Stack" },
-                  { id: "projects", label: "Projects (04)" },
-                  { id: "experience", label: "Experience (04)" },
-                  { id: "certifications", label: "Certifications (05)" },
+                  { id: "projects", label: `Projects (${String(projects.length).padStart(2, "0")})` },
+                  { id: "experience", label: `Experience (${String(experiences.length).padStart(2, "0")})` },
+                  {
+                    id: "certifications",
+                    label: `Certifications (${String(certifications.length).padStart(2, "0")})`,
+                  },
                 ] as { id: CvTab; label: string }[]
               ).map((t) => (
                 <button
@@ -579,11 +588,11 @@ export function AxiBentoPortfolio() {
                   <div className="flex flex-wrap items-center justify-between gap-2">
                     <span className="inline-flex items-center gap-2 text-[13px] font-bold text-white">
                       <GraduationCap className="h-4 w-4 text-[#3ade42]" />
-                      {PROFILE.education.institution} — {PROFILE.education.degree}
+                      {profile.education.institution} — {profile.education.degree}
                     </span>
                   </div>
                   <p className="mt-3 text-[14px] leading-relaxed text-white/70">
-                    {PROFILE.summary}
+                    {profile.summary}
                   </p>
                 </div>
 
@@ -610,7 +619,7 @@ export function AxiBentoPortfolio() {
 
             {cvTab === "projects" && (
               <div className="space-y-3">
-                {PROJECTS.map((project) => (
+                {projects.map((project) => (
                   <button
                     key={project.id}
                     type="button"
@@ -639,7 +648,7 @@ export function AxiBentoPortfolio() {
 
             {cvTab === "experience" && (
               <div className="space-y-3.5">
-                {EXPERIENCES.map((exp, idx) => (
+                {experiences.map((exp, idx) => (
                   <div
                     key={idx}
                     className="rounded-[18px] border border-white/10 bg-[#161616] p-5"
@@ -671,7 +680,7 @@ export function AxiBentoPortfolio() {
                     (222+ total intensive learning hours)
                   </span>
                 </div>
-                {CERTIFICATIONS.map((cert) => (
+                {certifications.map((cert) => (
                   <a
                     key={cert.title}
                     href={cert.certificateUrl}
