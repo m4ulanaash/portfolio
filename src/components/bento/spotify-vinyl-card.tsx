@@ -4,15 +4,19 @@ import * as React from "react"
 import { siSpotify } from "simple-icons"
 import {
   ArrowUpRight,
+  Loader2,
   Pause,
   Play,
+  Search,
   Shuffle,
   SkipBack,
   SkipForward,
   Volume2,
   VolumeX,
+  X,
 } from "lucide-react"
 import type { LiveSpotifyTrack, SpotifyTrackSource } from "@/app/api/spotify/route"
+import type { SpotifySearchResult } from "@/app/api/spotify/search/route"
 
 interface DiscLighting {
   rimPrimary: string
@@ -581,6 +585,64 @@ export function SpotifyVinylCard() {
   const [progress, setProgress] = React.useState(0)
   const [liveProgress, setLiveProgress] = React.useState(0)
   const [extractedLighting, setExtractedLighting] = React.useState<Record<string, DiscLighting>>({})
+
+  // Song search overlay state
+  const [searchOpen, setSearchOpen] = React.useState(false)
+  const [searchQuery, setSearchQuery] = React.useState("")
+  const [searchResults, setSearchResults] = React.useState<SpotifySearchResult[]>([])
+  const [searchLoading, setSearchLoading] = React.useState(false)
+  const searchOpenRef = React.useRef(false)
+  const searchInputRef = React.useRef<HTMLInputElement | null>(null)
+
+  React.useEffect(() => {
+    searchOpenRef.current = searchOpen
+    if (searchOpen) {
+      window.setTimeout(() => searchInputRef.current?.focus(), 30)
+    }
+  }, [searchOpen])
+
+  // Debounced live song search via /api/spotify/search
+  React.useEffect(() => {
+    if (!searchOpen) return
+    const q = searchQuery.trim()
+    if (!q) {
+      setSearchResults([])
+      setSearchLoading(false)
+      return
+    }
+
+    const controller = new AbortController()
+    setSearchLoading(true)
+    const timer = window.setTimeout(async () => {
+      try {
+        const res = await fetch(`/api/spotify/search?q=${encodeURIComponent(q)}`, {
+          signal: controller.signal,
+        })
+        if (!res.ok) return
+        const data = (await res.json()) as { results?: SpotifySearchResult[] }
+        setSearchResults(Array.isArray(data.results) ? data.results : [])
+      } catch {
+        // ignore abort/network error
+      } finally {
+        if (!controller.signal.aborted) setSearchLoading(false)
+      }
+    }, 260)
+
+    return () => {
+      window.clearTimeout(timer)
+      controller.abort()
+    }
+  }, [searchOpen, searchQuery])
+
+  // Close search overlay with Escape
+  React.useEffect(() => {
+    if (!searchOpen) return
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setSearchOpen(false)
+    }
+    window.addEventListener("keydown", onKey)
+    return () => window.removeEventListener("keydown", onKey)
+  }, [searchOpen])
 
   // True Fisher-Yates shuffle bag + history stack so every Next/Auto-Shuffle is random with zero repeats
   const shuffleBagRef = React.useRef<number[]>([])
@@ -1446,7 +1508,7 @@ export function SpotifyVinylCard() {
   React.useEffect(() => {
     const timer = window.setInterval(() => {
       if (document.visibilityState !== "visible") return
-      if (isPlayingRef.current || phys.current.hovering) return
+      if (isPlayingRef.current || phys.current.hovering || searchOpenRef.current) return
       // When Spotify is actively playing a live track right now, keep spotlighting it until user shuffles!
       if (liveModeRef.current === "now-playing" && track.source === "now-playing") return
       handleNext(false)
@@ -1637,6 +1699,63 @@ export function SpotifyVinylCard() {
     p.hasLastPointer = false
   }
 
+  const handleSelectSearchedTrack = React.useCallback(
+    (item: SpotifySearchResult | OpticalTrack) => {
+      userPausedRef.current = false
+      const key = `${item.title.toLowerCase()}::${item.artist.toLowerCase()}`
+      const existingIdx = poolRef.current.findIndex(
+        (t) => `${t.title.toLowerCase()}::${t.artist.toLowerCase()}` === key,
+      )
+
+      if (existingIdx >= 0) {
+        historyRef.current.push(existingIdx)
+        setTrackIndex(existingIdx)
+        if (existingIdx === trackIndex) {
+          // Already on this track: immediately start playing
+          if (engineRef.current === "yt" && ytPlayerRef.current && ytReadyRef.current) {
+            try {
+              ytPlayerRef.current.playVideo()
+              setIsPlaying(true)
+            } catch {
+              if (item.previewUrl) playPreviewNow(item.previewUrl)
+            }
+          } else if (item.previewUrl) {
+            playPreviewNow(item.previewUrl)
+          }
+        }
+      } else {
+        const optical: OpticalTrack = {
+          id: item.id || `search-${Date.now()}`,
+          title: item.title,
+          artist: item.artist,
+          album: item.album,
+          year: item.year || "2026",
+          catalogNo: makeClientCatalogNo(item.artist),
+          spotifyUrl: item.spotifyUrl,
+          coverUrl: item.coverUrl,
+          previewUrl: item.previewUrl,
+          lighting: hashPalette(`${item.title}-${item.artist}`),
+          source: "playlist",
+        }
+        const nextPool = [optical, ...poolRef.current]
+        poolRef.current = nextPool
+        setPool(nextPool)
+        shuffleBagRef.current = shuffleIndices(nextPool.length, 0)
+        historyRef.current = [0]
+        setTrackIndex(0)
+      }
+
+      // Celebratory 3D spin kick when loading the chosen track
+      phys.current.vy += 320
+      phys.current.vx -= 140
+      phys.current.vz += 58
+      setSearchOpen(false)
+      setSearchQuery("")
+      setSearchResults([])
+    },
+    [trackIndex, playPreviewNow],
+  )
+
   const handleDiscTap = () => {
     phys.current.vy += 260
     phys.current.vx -= 140
@@ -1735,30 +1854,152 @@ export function SpotifyVinylCard() {
           </button>
         </div>
 
-        <a
-          href={track.spotifyUrl || SPOTIFY_PROFILE_URL}
-          target="_blank"
-          rel="noopener noreferrer"
-          aria-label={`Open ${track.title} on Spotify`}
-          className="inline-flex shrink-0 items-center gap-1 rounded-full border border-white/12 bg-white/[0.05] px-2 py-0.5 text-[10.5px] font-semibold text-white/70 transition-colors hover:border-white/30 hover:bg-white/12 hover:text-white"
-        >
-          <span className="flex h-2.5 items-end gap-[1.5px]" aria-hidden="true">
-            <span
-              className={`h-full w-[2px] origin-bottom rounded-full transition-colors duration-500 ${isPlaying || isNowPlayingLive ? "animate-eq-1" : "scale-y-[0.3] opacity-45"}`}
-              style={{ backgroundColor: lighting.rimPrimary }}
-            />
-            <span
-              className={`h-full w-[2px] origin-bottom rounded-full transition-colors duration-500 ${isPlaying || isNowPlayingLive ? "animate-eq-2" : "scale-y-[0.45] opacity-45"}`}
-              style={{ backgroundColor: lighting.rimPrimary }}
-            />
-            <span
-              className={`h-full w-[2px] origin-bottom rounded-full transition-colors duration-500 ${isPlaying || isNowPlayingLive ? "animate-eq-3" : "scale-y-[0.25] opacity-45"}`}
-              style={{ backgroundColor: lighting.rimPrimary }}
-            />
-          </span>
-          <ArrowUpRight className="h-3 w-3" />
-        </a>
+        <div className="flex shrink-0 items-center gap-1.5">
+          <button
+            type="button"
+            onClick={() => setSearchOpen((o) => !o)}
+            aria-label="Search song"
+            title="Cari lagu apa aja & putar di CD"
+            className="flex h-[24px] w-[24px] cursor-pointer items-center justify-center rounded-full border border-white/12 bg-white/[0.06] text-white/75 transition-colors hover:border-white/30 hover:bg-white/14 hover:text-white active:scale-95"
+          >
+            <Search className="h-3 w-3" />
+          </button>
+
+          <a
+            href={track.spotifyUrl || SPOTIFY_PROFILE_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label={`Open ${track.title} on Spotify`}
+            className="inline-flex shrink-0 items-center gap-1 rounded-full border border-white/12 bg-white/[0.05] px-2 py-0.5 text-[10.5px] font-semibold text-white/70 transition-colors hover:border-white/30 hover:bg-white/12 hover:text-white"
+          >
+            <span className="flex h-2.5 items-end gap-[1.5px]" aria-hidden="true">
+              <span
+                className={`h-full w-[2px] origin-bottom rounded-full transition-colors duration-500 ${isPlaying || isNowPlayingLive ? "animate-eq-1" : "scale-y-[0.3] opacity-45"}`}
+                style={{ backgroundColor: lighting.rimPrimary }}
+              />
+              <span
+                className={`h-full w-[2px] origin-bottom rounded-full transition-colors duration-500 ${isPlaying || isNowPlayingLive ? "animate-eq-2" : "scale-y-[0.45] opacity-45"}`}
+                style={{ backgroundColor: lighting.rimPrimary }}
+              />
+              <span
+                className={`h-full w-[2px] origin-bottom rounded-full transition-colors duration-500 ${isPlaying || isNowPlayingLive ? "animate-eq-3" : "scale-y-[0.25] opacity-45"}`}
+                style={{ backgroundColor: lighting.rimPrimary }}
+              />
+            </span>
+            <ArrowUpRight className="h-3 w-3" />
+          </a>
+        </div>
       </div>
+
+      {/* Sleek In-Card Song Search Overlay */}
+      {searchOpen && (
+        <div
+          onPointerMove={(e) => e.stopPropagation()}
+          className="absolute inset-0 z-30 flex flex-col bg-black/92 p-4 backdrop-blur-xl"
+        >
+          <div className="flex items-center gap-2">
+            <div className="relative flex-1">
+              <Search className="pointer-events-none absolute top-1/2 left-3 h-3.5 w-3.5 -translate-y-1/2 text-white/45" />
+              <input
+                ref={searchInputRef}
+                type="text"
+                value={searchQuery}
+                onChange={(e) => setSearchQuery(e.target.value)}
+                placeholder="Search any song or artist..."
+                className="h-[36px] w-full rounded-full border border-white/14 bg-white/[0.08] pr-8 pl-8.5 text-[12.5px] text-white placeholder:text-white/40 focus:border-white/30 focus:bg-white/[0.11] focus:outline-none"
+              />
+              {searchQuery && (
+                <button
+                  type="button"
+                  onClick={() => {
+                    setSearchQuery("")
+                    setSearchResults([])
+                    searchInputRef.current?.focus()
+                  }}
+                  aria-label="Clear search"
+                  className="absolute top-1/2 right-2.5 flex h-4 w-4 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full text-white/45 hover:text-white"
+                >
+                  <X className="h-3 w-3" />
+                </button>
+              )}
+            </div>
+            <button
+              type="button"
+              onClick={() => setSearchOpen(false)}
+              aria-label="Close search"
+              className="flex h-[36px] w-[36px] shrink-0 cursor-pointer items-center justify-center rounded-full border border-white/12 bg-white/[0.06] text-white/75 transition-colors hover:bg-white/14 hover:text-white"
+            >
+              <X className="h-4 w-4" />
+            </button>
+          </div>
+
+          <div className="bento-scroll mt-3 flex-1 space-y-1 overflow-y-auto pr-0.5">
+            {searchLoading ? (
+              <div className="flex h-full items-center justify-center gap-2 text-[12px] text-white/50">
+                <Loader2 className="h-3.5 w-3.5 animate-spin" />
+                <span>Searching...</span>
+              </div>
+            ) : searchQuery.trim() ? (
+              searchResults.length > 0 ? (
+                searchResults.map((item) => (
+                  <button
+                    key={item.id}
+                    type="button"
+                    onClick={() => handleSelectSearchedTrack(item)}
+                    className="group/row flex w-full cursor-pointer items-center gap-2.5 rounded-[12px] p-1.5 text-left transition-colors hover:bg-white/[0.09]"
+                  >
+                    <img
+                      src={item.coverUrl}
+                      alt={item.title}
+                      referrerPolicy="no-referrer"
+                      className="h-9 w-9 shrink-0 rounded-[8px] border border-white/10 object-cover"
+                    />
+                    <div className="min-w-0 flex-1">
+                      <p className="truncate text-[12.5px] font-semibold text-white group-hover/row:text-[#1DB954]">
+                        {item.title}
+                      </p>
+                      <p className="truncate text-[11px] text-white/50">{item.artist}</p>
+                    </div>
+                    <Play className="h-3.5 w-3.5 shrink-0 fill-current text-white/35 transition-colors group-hover/row:text-white" />
+                  </button>
+                ))
+              ) : (
+                <div className="flex h-full items-center justify-center text-[12px] text-white/45">
+                  Lagu tidak ditemukan.
+                </div>
+              )
+            ) : (
+              <>
+                <p className="px-1.5 pb-1 font-mono text-[10px] tracking-[0.14em] text-white/40 uppercase">
+                  From playlist
+                </p>
+                {pool.slice(0, 8).map((item, idx) => (
+                  <button
+                    key={`${item.id ?? item.title}-${idx}`}
+                    type="button"
+                    onClick={() => handleSelectSearchedTrack(item)}
+                    className="group/row flex w-full cursor-pointer items-center gap-2.5 rounded-[12px] p-1.5 text-left transition-colors hover:bg-white/[0.09]"
+                  >
+                    <img
+                      src={item.coverUrl}
+                      alt={item.title}
+                      referrerPolicy="no-referrer"
+                      className="h-9 w-9 shrink-0 rounded-[8px] border border-white/10 object-cover"
+                    />
+                    <div className="min-w-0 flex-1">
+                      <p className="truncate text-[12.5px] font-semibold text-white group-hover/row:text-[#1DB954]">
+                        {item.title}
+                      </p>
+                      <p className="truncate text-[11px] text-white/50">{item.artist}</p>
+                    </div>
+                    <Play className="h-3.5 w-3.5 shrink-0 fill-current text-white/35 transition-colors group-hover/row:text-white" />
+                  </button>
+                ))}
+              </>
+            )}
+          </div>
+        </div>
+      )}
 
       {/* Centerpiece: 1:1 3D Extruded Optical Disc with Spring Physics */}
       <div
