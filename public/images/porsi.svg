@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" width="1200" height="800">
+  <defs>
+    <linearGradient id="bg2" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0b0d14"/>
+      <stop offset="100%" stop-color="#131724"/>
+    </linearGradient>
+    <radialGradient id="glow2" cx="76%" cy="28%" r="48%">
+      <stop offset="0%" stop-color="#f2140c" stop-opacity="0.32"/>
+      <stop offset="100%" stop-color="#0b0d14" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="1200" height="800" fill="url(#bg2)"/>
+  <rect width="1200" height="800" fill="url(#glow2)"/>
+  <!-- App Window -->
+  <rect x="76" y="64" width="1048" height="672" rx="18" fill="#121622" stroke="#283148" stroke-width="2"/>
+  <rect x="76" y="64" width="1048" height="52" rx="18" fill="#0d1019"/>
+  <rect x="76" y="98" width="1048" height="18" fill="#0d1019"/>
+  <circle cx="112" cy="90" r="7" fill="#f2140c"/>
+  <circle cx="136" cy="90" r="7" fill="#f5b942"/>
+  <circle cx="160" cy="90" r="7" fill="#34d399"/>
+  <rect x="380" y="76" width="440" height="28" rx="14" fill="#181e2f"/>
+  <text x="600" y="95" text-anchor="middle" font-family="system-ui, sans-serif" font-size="13" font-weight="600" fill="#cbd5f5" letter-spacing="0.8">porsi-uang.vercel.app</text>
+  <!-- Left Hero Title + 4-Bucket Ring -->
+  <text x="120" y="182" font-family="system-ui, sans-serif" font-size="14" font-weight="700" fill="#f2140c" letter-spacing="3">PERSONAL FINANCE + GEMINI AI</text>
+  <text x="120" y="256" font-family="Impact, 'Arial Narrow', sans-serif" font-size="82" fill="#f7f3ee" letter-spacing="2">PORSI</text>
+  <text x="120" y="294" font-family="system-ui, sans-serif" font-size="18" fill="#9ba6c2">Pencatatan cepat &lt;10 detik</text>
+  <text x="120" y="320" font-family="system-ui, sans-serif" font-size="18" fill="#9ba6c2">Akuntansi 4 Pos Bulanan</text>
+  <!-- 4-Bucket Donut -->
+  <g transform="translate(272, 505)">
+    <circle r="128" fill="none" stroke="#1e263b" stroke-width="34"/>
+    <circle r="128" fill="none" stroke="#f2140c" stroke-width="34" stroke-dasharray="280 805" stroke-dashoffset="0" transform="rotate(-90)"/>
+    <circle r="128" fill="none" stroke="#34d399" stroke-width="34" stroke-dasharray="200 805" stroke-dashoffset="-292" transform="rotate(-90)"/>
+    <circle r="128" fill="none" stroke="#60a5fa" stroke-width="34" stroke-dasharray="165 805" stroke-dashoffset="-504" transform="rotate(-90)"/>
+    <circle r="128" fill="none" stroke="#f5b942" stroke-width="34" stroke-dasharray="120 805" stroke-dashoffset="-680" transform="rotate(-90)"/>
+    <text y="-8" text-anchor="middle" font-family="system-ui, sans-serif" font-size="14" font-weight="700" fill="#9ba6c2" letter-spacing="2">4 POS BULANAN</text>
+    <text y="34" text-anchor="middle" font-family="Impact, sans-serif" font-size="42" fill="#f7f3ee">READY</text>
+  </g>
+  <!-- Right AI Advisor Panel -->
+  <rect x="520" y="152" width="560" height="252" rx="16" fill="#181e2f" stroke="#2d3857"/>
+  <rect x="548" y="180" width="190" height="30" rx="15" fill="#f2140c" fill-opacity="0.18"/>
+  <text x="643" y="200" text-anchor="middle" font-family="system-ui, sans-serif" font-size="12" font-weight="800" fill="#ff6b63" letter-spacing="1.6">GEMINI AI ADVISOR</text>
+  <text x="548" y="252" font-family="system-ui, sans-serif" font-size="26" font-weight="800" fill="#f7f3ee">PII-Free Server Aggregation</text>
+  <text x="548" y="288" font-family="system-ui, sans-serif" font-size="17" fill="#a8b3cf">• Validasi skema ketat dengan Zod</text>
+  <text x="548" y="320" font-family="system-ui, sans-serif" font-size="17" fill="#a8b3cf">• Deteksi perubahan data via SHA-256 hash</text>
+  <text x="548" y="352" font-family="system-ui, sans-serif" font-size="17" fill="#a8b3cf">• Mesin penilaian kesiapan investasi bulanan</text>
+  <!-- Bottom Right Security & Testing Cards -->
+  <rect x="520" y="428" width="268" height="258" rx="16" fill="#181e2f" stroke="#2d3857"/>
+  <text x="548" y="472" font-family="system-ui, sans-serif" font-size="13" font-weight="700" fill="#34d399" letter-spacing="2">DATA SECURITY</text>
+  <text x="548" y="528" font-family="Impact, sans-serif" font-size="38" fill="#f7f3ee">SUPABASE RLS</text>
+  <text x="548" y="570" font-family="system-ui, sans-serif" font-size="16" fill="#a8b3cf">Composite Foreign Key</text>
+  <text x="548" y="596" font-family="system-ui, sans-serif" font-size="16" fill="#a8b3cf">Anti-IDOR Protection</text>
+  <rect x="548" y="624" width="144" height="34" rx="8" fill="#34d399" fill-opacity="0.16"/>
+  <text x="620" y="646" text-anchor="middle" font-family="system-ui, sans-serif" font-size="13" font-weight="700" fill="#34d399">POSTGRESQL</text>
+
+  <rect x="812" y="428" width="268" height="258" rx="16" fill="#f2140c"/>
+  <text x="840" y="472" font-family="system-ui, sans-serif" font-size="13" font-weight="800" fill="#f7f3ee" letter-spacing="2">QUALITY &amp; SPEED</text>
+  <text x="840" y="546" font-family="Impact, sans-serif" font-size="64" fill="#f7f3ee">&lt; 10s</text>
+  <text x="840" y="586" font-family="system-ui, sans-serif" font-size="17" font-weight="700" fill="#f7f3ee">Quick Expense Entry</text>
+  <text x="840" y="616" font-family="system-ui, sans-serif" font-size="15" fill="#ffe1df">Automated Tests · Vitest</text>
+  <text x="840" y="656" font-family="system-ui, sans-serif" font-size="13" font-weight="700" fill="#111111" letter-spacing="1.5">PROJECT 02 // LIVE</text>
+</svg>

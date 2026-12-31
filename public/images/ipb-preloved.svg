@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" width="1200" height="800">
+  <rect width="1200" height="800" fill="#e9e4da"/>
+  <!-- Architectural grid -->
+  <g stroke="#141414" stroke-opacity="0.06" stroke-width="1">
+    <line x1="0" y1="200" x2="1200" y2="200"/>
+    <line x1="0" y1="400" x2="1200" y2="400"/>
+    <line x1="0" y1="600" x2="1200" y2="600"/>
+    <line x1="300" y1="0" x2="300" y2="800"/>
+    <line x1="600" y1="0" x2="600" y2="800"/>
+    <line x1="900" y1="0" x2="900" y2="800"/>
+  </g>
+  <!-- Main Browser Frame -->
+  <rect x="76" y="64" width="1048" height="672" rx="18" fill="#fbf9f5" stroke="#141414" stroke-width="2.5"/>
+  <rect x="76" y="64" width="1048" height="52" rx="18" fill="#141414"/>
+  <rect x="76" y="98" width="1048" height="18" fill="#141414"/>
+  <circle cx="112" cy="90" r="7" fill="#f2140c"/>
+  <circle cx="136" cy="90" r="7" fill="#f5b942"/>
+  <circle cx="160" cy="90" r="7" fill="#46b878"/>
+  <rect x="380" y="76" width="440" height="28" rx="14" fill="#262626"/>
+  <text x="600" y="95" text-anchor="middle" font-family="system-ui, sans-serif" font-size="13" font-weight="600" fill="#f7f3ee" letter-spacing="0.8">ipbpreloved.my.id</text>
+  <!-- Top Header inside site -->
+  <text x="122" y="182" font-family="system-ui, sans-serif" font-size="14" font-weight="800" fill="#f2140c" letter-spacing="3">SERVERLESS CAMPUS MARKETPLACE</text>
+  <text x="122" y="256" font-family="Impact, 'Arial Narrow', sans-serif" font-size="76" fill="#141414" letter-spacing="1">IPB PRE-LOVED</text>
+  <rect x="814" y="160" width="268" height="96" rx="14" fill="#141414"/>
+  <text x="842" y="198" font-family="system-ui, sans-serif" font-size="12" font-weight="700" fill="#f59e0b" letter-spacing="2">CLOUDFLARE EDGE</text>
+  <text x="842" y="236" font-family="Impact, sans-serif" font-size="30" fill="#f7f3ee">PAGES · D1 · R2</text>
+  <!-- Marketplace Grid Cards -->
+  <rect x="122" y="294" width="302" height="398" rx="16" fill="#141414"/>
+  <rect x="142" y="314" width="262" height="214" rx="10" fill="#242424"/>
+  <rect x="190" y="366" width="166" height="110" rx="10" fill="#f2140c"/>
+  <text x="273" y="432" text-anchor="middle" font-family="Impact, sans-serif" font-size="34" fill="#f7f3ee">TECH</text>
+  <text x="142" y="566" font-family="system-ui, sans-serif" font-size="22" font-weight="800" fill="#f7f3ee">Laptop &amp; Gear Kuliah</text>
+  <text x="142" y="598" font-family="system-ui, sans-serif" font-size="15" fill="#b3b3b3">Object Storage via Cloudflare R2</text>
+  <rect x="142" y="624" width="132" height="38" rx="19" fill="#f7f3ee"/>
+  <text x="208" y="648" text-anchor="middle" font-family="system-ui, sans-serif" font-size="13" font-weight="800" fill="#141414">VERIFIED IPB</text>
+
+  <rect x="449" y="294" width="302" height="398" rx="16" fill="#f0ebe0" stroke="#141414" stroke-width="1.5"/>
+  <rect x="469" y="314" width="262" height="214" rx="10" fill="#dfd7c8"/>
+  <circle cx="600" cy="421" r="64" fill="#141414"/>
+  <text x="600" y="434" text-anchor="middle" font-family="Impact, sans-serif" font-size="32" fill="#f7f3ee">BOOKS</text>
+  <text x="469" y="566" font-family="system-ui, sans-serif" font-size="22" font-weight="800" fill="#141414">Buku &amp; Modul Semester</text>
+  <text x="469" y="598" font-family="system-ui, sans-serif" font-size="15" fill="#4f4a42">SQL Query via D1 + Drizzle ORM</text>
+  <rect x="469" y="624" width="146" height="38" rx="19" fill="#141414"/>
+  <text x="542" y="648" text-anchor="middle" font-family="system-ui, sans-serif" font-size="13" font-weight="800" fill="#f7f3ee">NEXT 15 · REACT 19</text>
+
+  <rect x="776" y="294" width="306" height="398" rx="16" fill="#f2140c"/>
+  <text x="806" y="346" font-family="system-ui, sans-serif" font-size="13" font-weight="800" fill="#141414" letter-spacing="2">CLOUD-NATIVE STACK</text>
+  <text x="806" y="410" font-family="Impact, sans-serif" font-size="44" fill="#f7f3ee">NEXT.JS 15</text>
+  <text x="806" y="464" font-family="Impact, sans-serif" font-size="44" fill="#f7f3ee">TAILWIND 4</text>
+  <text x="806" y="518" font-family="Impact, sans-serif" font-size="44" fill="#f7f3ee">DRIZZLE ORM</text>
+  <text x="806" y="572" font-family="Impact, sans-serif" font-size="44" fill="#141414">ZOD + DOCKER</text>
+  <text x="806" y="656" font-family="system-ui, sans-serif" font-size="14" font-weight="800" fill="#f7f3ee" letter-spacing="2">PROJECT 03 // LIVE</text>
+</svg>

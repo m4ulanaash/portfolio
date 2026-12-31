@@ -1,26 +1,271 @@
 @import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
+@custom-variant dark (&:is(.dark *));
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-sans: var(--font-dm-sans), "DM Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, SFMono-Regular, monospace;
+  --font-heading: var(--font-dm-sans), "DM Sans", ui-sans-serif, system-ui, sans-serif;
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+:root,
+.dark {
+  --background: #000000;
+  --foreground: #ffffff;
+  --card: #101010;
+  --card-foreground: #ffffff;
+  --popover: #101010;
+  --popover-foreground: #ffffff;
+  --primary: #ffffff;
+  --primary-foreground: #000000;
+  --secondary: #1a1a1a;
+  --secondary-foreground: #ffffff;
+  --muted: #1a1a1a;
+  --muted-foreground: rgba(255, 255, 255, 0.55);
+  --accent: #1c1c1c;
+  --accent-foreground: #ffffff;
+  --destructive: #ef4444;
+  --border: rgba(255, 255, 255, 0.12);
+  --input: #1a1a1a;
+  --ring: rgba(255, 255, 255, 0.3);
+  --radius: 1.5rem;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  html,
+  body {
+    background-color: #000000;
+    color: #ffffff;
+    font-family: var(--font-dm-sans), "DM Sans", ui-sans-serif, system-ui, sans-serif;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+/* Subtle dark scrollbar for scrollable bento cards & modals */
+.bento-scroll::-webkit-scrollbar {
+  width: 5px;
+  height: 5px;
+}
+
+.bento-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.bento-scroll::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.16);
+  border-radius: 999px;
+}
+
+.bento-scroll::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.3);
+}
+
+/* Subtle crosshair dot matrix behind the 3D digital pass */
+.pass-dot-grid {
+  background-image: radial-gradient(rgba(255, 255, 255, 0.14) 1px, transparent 1px);
+  background-size: 26px 26px;
+}
+
+/* Gentle idle float for 3D pass */
+@keyframes pass-float {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-7px);
+  }
+}
+
+.animate-pass-float {
+  animation: pass-float 5.5s ease-in-out infinite;
+}
+
+@keyframes pulse-halo {
+  0%,
+  100% {
+    transform: scale(0.92);
+    opacity: 0.7;
+  }
+  50% {
+    transform: scale(1.12);
+    opacity: 1;
+  }
+}
+
+.animate-pulse-halo {
+  animation: pulse-halo 2.6s ease-in-out infinite;
+}
+
+@keyframes vinyl-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.animate-vinyl-spin {
+  animation: vinyl-spin 14s linear infinite;
+}
+
+@keyframes disc-float-3d {
+  0%,
+  100% {
+    transform: rotateX(24deg) rotateY(-28deg) rotateZ(-14deg) translateY(0px);
+  }
+  33% {
+    transform: rotateX(14deg) rotateY(-14deg) rotateZ(-8deg) translateY(-5px);
+  }
+  66% {
+    transform: rotateX(28deg) rotateY(-36deg) rotateZ(-19deg) translateY(3px);
+  }
+}
+
+.animate-disc-float-3d {
+  animation: disc-float-3d 8.5s ease-in-out infinite;
+}
+
+@keyframes disc-sheen-sweep {
+  0%,
+  100% {
+    transform: translate(-32%, -32%) rotate(28deg);
+    opacity: 0.42;
+  }
+  50% {
+    transform: translate(28%, 28%) rotate(38deg);
+    opacity: 0.72;
+  }
+}
+
+.animate-disc-sheen {
+  animation: disc-sheen-sweep 6s ease-in-out infinite;
+}
+
+@keyframes disc-holo-rotate {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.animate-disc-holo {
+  animation: disc-holo-rotate 10s linear infinite;
+}
+
+@keyframes eq-bounce {
+  0%,
+  100% {
+    transform: scaleY(0.32);
+  }
+  50% {
+    transform: scaleY(1);
+  }
+}
+
+.animate-eq-1 {
+  animation: eq-bounce 0.75s ease-in-out infinite;
+}
+.animate-eq-2 {
+  animation: eq-bounce 0.58s ease-in-out 0.16s infinite;
+}
+.animate-eq-3 {
+  animation: eq-bounce 0.85s ease-in-out 0.28s infinite;
+}
+
+/* Frame-1 Pure GPU Compositor Intro Preloader Animations (transform + opacity ONLY -> locked 120fps!) */
+@keyframes intro-char-rise {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 112%, 0);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes intro-eyebrow-in {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 10px, 0);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes intro-bar-fill {
+  0% {
+    transform: scaleX(0);
+  }
+  100% {
+    transform: scaleX(1);
+  }
+}
+
+.animate-intro-char {
+  display: inline-block;
+  animation: intro-char-rise 0.72s cubic-bezier(0.16, 1, 0.3, 1) both;
+  will-change: transform, opacity;
+}
+
+.animate-intro-eyebrow {
+  animation: intro-eyebrow-in 0.55s cubic-bezier(0.16, 1, 0.3, 1) 0.05s both;
+  will-change: transform, opacity;
+}
+
+.animate-intro-bar {
+  transform-origin: left center;
+  animation: intro-bar-fill 1.15s cubic-bezier(0.65, 0, 0.35, 1) 0.08s both;
+  will-change: transform;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-pass-float,
+  .animate-pulse-halo,
+  .animate-vinyl-spin,
+  .animate-disc-float-3d,
+  .animate-disc-sheen,
+  .animate-disc-holo,
+  .animate-eq-1,
+  .animate-eq-2,
+  .animate-eq-3,
+  .animate-intro-char,
+  .animate-intro-eyebrow,
+  .animate-intro-bar {
+    animation: none;
+  }
 }

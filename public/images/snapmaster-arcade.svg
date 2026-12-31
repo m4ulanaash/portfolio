@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" width="1200" height="800">
+  <defs>
+    <linearGradient id="bg4" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#08090f"/>
+      <stop offset="100%" stop-color="#141022"/>
+    </linearGradient>
+    <radialGradient id="cvglow" cx="50%" cy="50%" r="55%">
+      <stop offset="0%" stop-color="#00e5ff" stop-opacity="0.22"/>
+      <stop offset="55%" stop-color="#f2140c" stop-opacity="0.1"/>
+      <stop offset="100%" stop-color="#08090f" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="1200" height="800" fill="url(#bg4)"/>
+  <rect width="1200" height="800" fill="url(#cvglow)"/>
+  <!-- Scanline / perspective grid -->
+  <g stroke="#00e5ff" stroke-opacity="0.12" stroke-width="1">
+    <line x1="0" y1="560" x2="1200" y2="560"/>
+    <line x1="0" y1="620" x2="1200" y2="620"/>
+    <line x1="0" y1="690" x2="1200" y2="690"/>
+    <line x1="600" y1="420" x2="60" y2="800"/>
+    <line x1="600" y1="420" x2="320" y2="800"/>
+    <line x1="600" y1="420" x2="600" y2="800"/>
+    <line x1="600" y1="420" x2="880" y2="800"/>
+    <line x1="600" y1="420" x2="1140" y2="800"/>
+  </g>
+  <!-- HUD Corners -->
+  <g stroke="#00e5ff" stroke-width="4" fill="none">
+    <path d="M72 132 L72 72 L132 72"/>
+    <path d="M1068 72 L1128 72 L1128 132"/>
+    <path d="M72 668 L72 728 L132 728"/>
+    <path d="M1068 728 L1128 728 L1128 668"/>
+  </g>
+  <!-- Top HUD Bar -->
+  <text x="114" y="120" font-family="monospace" font-size="18" font-weight="700" fill="#00e5ff">CV_TRACKER :: ACTIVE [UDP 127.0.0.1:5055]</text>
+  <text x="1086" y="120" text-anchor="end" font-family="monospace" font-size="18" font-weight="700" fill="#f2140c">LATENCY &lt; 4ms</text>
+  <!-- Center Target Reticle & Skeleton Nodes -->
+  <circle cx="850" cy="390" r="158" fill="none" stroke="#f2140c" stroke-width="3" stroke-dasharray="18 10"/>
+  <circle cx="850" cy="390" r="98" fill="none" stroke="#00e5ff" stroke-width="2"/>
+  <line x1="850" y1="196" x2="850" y2="584" stroke="#00e5ff" stroke-opacity="0.45"/>
+  <line x1="656" y1="390" x2="1044" y2="390" stroke="#00e5ff" stroke-opacity="0.45"/>
+  <!-- Stylized motion keypoints -->
+  <g stroke="#f7f3ee" stroke-width="3" fill="none">
+    <polyline points="770,470 818,392 850,330 886,392 938,464"/>
+    <line x1="850" y1="330" x2="850" y2="450"/>
+  </g>
+  <g fill="#f2140c" stroke="#f7f3ee" stroke-width="2">
+    <circle cx="770" cy="470" r="9"/>
+    <circle cx="818" cy="392" r="9"/>
+    <circle cx="850" cy="330" r="12"/>
+    <circle cx="886" cy="392" r="9"/>
+    <circle cx="938" cy="464" r="9"/>
+    <circle cx="850" cy="450" r="9"/>
+  </g>
+  <!-- Left Editorial Title -->
+  <text x="114" y="256" font-family="system-ui, sans-serif" font-size="16" font-weight="800" fill="#f2140c" letter-spacing="3">INTERACTIVE COMPUTER VISION GAME</text>
+  <text x="114" y="366" font-family="Impact, 'Arial Narrow', sans-serif" font-size="96" fill="#f7f3ee" letter-spacing="2">SNAPMASTER</text>
+  <text x="114" y="458" font-family="Impact, 'Arial Narrow', sans-serif" font-size="96" fill="#00e5ff" letter-spacing="2">ARCADE</text>
+  <text x="114" y="514" font-family="system-ui, sans-serif" font-size="20" fill="#c7d2e8">Real-Time Motion Tracking via Python → Godot Engine</text>
+  <!-- Stack Pills -->
+  <rect x="114" y="556" width="164" height="44" rx="22" fill="#f7f3ee"/>
+  <text x="196" y="584" text-anchor="middle" font-family="system-ui, sans-serif" font-size="14" font-weight="800" fill="#08090f">GODOT ENGINE</text>
+  <rect x="294" y="556" width="132" height="44" rx="22" fill="#1d2336" stroke="#00e5ff"/>
+  <text x="360" y="584" text-anchor="middle" font-family="system-ui, sans-serif" font-size="14" font-weight="800" fill="#00e5ff">PYTHON CV</text>
+  <rect x="442" y="556" width="142" height="44" rx="22" fill="#f2140c"/>
+  <text x="513" y="584" text-anchor="middle" font-family="system-ui, sans-serif" font-size="14" font-weight="800" fill="#f7f3ee">UDP STREAM</text>
+  <text x="114" y="692" font-family="monospace" font-size="15" font-weight="700" fill="#8b97b3">PROJECT 04 // GITHUB.COM/ULTRA-DOT/SNAPMASTER-ARCADE</text>
+</svg>

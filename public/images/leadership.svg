@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" width="1200" height="800">
+  <rect width="1200" height="800" fill="#f7f3ee"/>
+  <!-- Bold Swiss Split -->
+  <rect x="0" y="0" width="520" height="800" fill="#141414"/>
+  <rect x="520" y="0" width="680" height="18" fill="#f2140c"/>
+  <!-- Left Column: Impact Metric -->
+  <text x="64" y="124" font-family="system-ui, sans-serif" font-size="15" font-weight="800" fill="#f2140c" letter-spacing="3">IPB UNIVERSITY · BOGOR</text>
+  <text x="64" y="306" font-family="Impact, 'Arial Narrow', sans-serif" font-size="154" fill="#f7f3ee">1,000+</text>
+  <text x="64" y="366" font-family="system-ui, sans-serif" font-size="24" font-weight="700" fill="#f7f3ee">Siswa SMA Terjangkau</text>
+  <text x="64" y="402" font-family="system-ui, sans-serif" font-size="18" fill="#a8a49c">Ketua Pelaksana · IPB Goes to School 2025</text>
+  <text x="64" y="432" font-family="system-ui, sans-serif" font-size="18" fill="#a8a49c">4 Kabupaten/Kota · 5 Sekolah di Madura</text>
+  <line x1="64" y1="510" x2="456" y2="510" stroke="#f7f3ee" stroke-opacity="0.18"/>
+  <text x="64" y="566" font-family="system-ui, sans-serif" font-size="14" font-weight="700" fill="#f2140c" letter-spacing="2.5">CODING CAMP DBS 2026</text>
+  <text x="64" y="628" font-family="Impact, sans-serif" font-size="54" fill="#f7f3ee">222+ HOURS</text>
+  <text x="64" y="668" font-family="system-ui, sans-serif" font-size="17" fill="#a8a49c">5 Sertifikasi Dicoding Indonesia</text>
+  <!-- Right Column: Organizations -->
+  <text x="584" y="124" font-family="system-ui, sans-serif" font-size="15" font-weight="800" fill="#141414" letter-spacing="3">LEADERSHIP &amp; ORGANIZATIONS</text>
+
+  <rect x="584" y="164" width="552" height="128" rx="14" fill="#ffffff" stroke="#141414" stroke-width="2"/>
+  <text x="616" y="212" font-family="Impact, sans-serif" font-size="34" fill="#141414">HIMALKOM IPB</text>
+  <text x="616" y="248" font-family="system-ui, sans-serif" font-size="17" font-weight="600" fill="#4f4d48">Staf Internal (2026–2027) &amp; Humas IT-TODAY 2025</text>
+  <text x="1104" y="212" text-anchor="end" font-family="monospace" font-size="14" font-weight="700" fill="#f2140c">01</text>
+
+  <rect x="584" y="316" width="552" height="128" rx="14" fill="#ffffff" stroke="#141414" stroke-width="2"/>
+  <text x="616" y="364" font-family="Impact, sans-serif" font-size="34" fill="#141414">IEEE STUDENT BRANCH IPB</text>
+  <text x="616" y="400" font-family="system-ui, sans-serif" font-size="17" font-weight="600" fill="#4f4d48">Staf Internal Development (2025–2026)</text>
+  <text x="1104" y="364" text-anchor="end" font-family="monospace" font-size="14" font-weight="700" fill="#f2140c">02</text>
+
+  <rect x="584" y="468" width="552" height="128" rx="14" fill="#f2140c"/>
+  <text x="616" y="516" font-family="Impact, sans-serif" font-size="34" fill="#f7f3ee">GASISMA · IGTS 2025</text>
+  <text x="616" y="552" font-family="system-ui, sans-serif" font-size="17" font-weight="600" fill="#ffe6e4">Ketua Pelaksana — Sosialisasi Kampus IPB</text>
+  <text x="1104" y="516" text-anchor="end" font-family="monospace" font-size="14" font-weight="700" fill="#141414">03</text>
+
+  <text x="584" y="668" font-family="system-ui, sans-serif" font-size="15" font-weight="800" fill="#141414" letter-spacing="2">S1 ILMU KOMPUTER · SEMESTER 5 (2024–2028)</text>
+  <text x="584" y="704" font-family="system-ui, sans-serif" font-size="15" fill="#5e5b55">MAULANA SYARIF HIDAYATULLAH</text>
+</svg>
